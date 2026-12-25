@@ -240,8 +240,8 @@ static void draw_center(GContext *ctx, struct tm *now) {
 
   if (s_weather.valid) {
     char tbuf[24];
-    int temp_max_f = (int) s_weather.temp_max * 1.8 + 32
-    int temp_min_f = (int) s_weather.temp_min * 1.8 + 32
+    int temp_max_f = (int) s_weather.temp_max * 1.8 + 32;
+    int temp_min_f = (int) s_weather.temp_min * 1.8 + 32;
     
     snprintf(tbuf, sizeof(tbuf), "%d°\n%d°",
              temp_max_f, temp_min_f);
