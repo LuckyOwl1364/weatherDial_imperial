@@ -1,5 +1,5 @@
 {
-    "author": "4T2",
+    "author": "(Forked from) 4T2",
     "dependencies": {
         "pebble-clay": "^1.0.4"
     },
@@ -8,13 +8,13 @@
         "watchface",
         "weather"
     ],
-    "name": "weatherdial",
+    "name": "weatherdial-imp",
     "pebble": {
         "capabilities": [
             "location",
             "configurable"
         ],
-        "displayName": "WeatherDial",
+        "displayName": "WeatherDial - Imperial",
         "enableMultiJS": true,
         "manifestVersion": 2,
         "messageKeys": [

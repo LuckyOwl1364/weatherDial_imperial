@@ -1,7 +1,7 @@
 module.exports = [
   {
     type: 'heading',
-    defaultValue: 'WeatherDial'
+    defaultValue: 'WeatherDial-Imperial'
   },
   {
     type: 'section',

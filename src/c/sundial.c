@@ -252,8 +252,8 @@ static void draw_center(GContext *ctx, struct tm *now) {
 
     char rbuf[12];
     int mm = (s_weather.rain_total + 5) / 10;
-    float inches = mm * 0.03937008;
-    snprintf(rbuf, sizeof(rbuf), "%.2f\nin", inches);
+    float inches = mm * 0.03937008 * 10;
+    snprintf(rbuf, sizeof(rbuf), "%d.%d\nin", (int) inches / 10, (int) inches % 10);
     graphics_context_set_text_color(ctx, s_theme.rain);
     graphics_draw_text(ctx, rbuf, info_font,
                        GRect(s_center.x + 20, s_center.y - 30, 42, 60),
