@@ -240,8 +240,11 @@ static void draw_center(GContext *ctx, struct tm *now) {
 
   if (s_weather.valid) {
     char tbuf[24];
+    int temp_max_f = (int) s_weather.temp_max * 1.8 + 32
+    int temp_min_f = (int) s_weather.temp_min * 1.8 + 32
+    
     snprintf(tbuf, sizeof(tbuf), "%d°\n%d°",
-             (int)s_weather.temp_max, (int)s_weather.temp_min);
+             temp_max_f, temp_min_f);
     graphics_context_set_text_color(ctx, s_theme.temp);
     graphics_draw_text(ctx, tbuf, info_font,
                        GRect(s_center.x - 62, s_center.y - 30, 42, 60),
@@ -249,7 +252,8 @@ static void draw_center(GContext *ctx, struct tm *now) {
 
     char rbuf[12];
     int mm = (s_weather.rain_total + 5) / 10;
-    snprintf(rbuf, sizeof(rbuf), "%d\nmm", mm);
+    float inches = mm * 0.03937008;
+    snprintf(rbuf, sizeof(rbuf), "%.2f\nin", inches);
     graphics_context_set_text_color(ctx, s_theme.rain);
     graphics_draw_text(ctx, rbuf, info_font,
                        GRect(s_center.x + 20, s_center.y - 30, 42, 60),
